@@ -11,7 +11,7 @@ Type: SyC
 
 Description: Check error message appears if temperature is greater than 100decC or less than -100degC and is not missing but calculation continues.
 
-Indices tested: fd, fd2, fdm2, fdm20, id, su, tr, gsl, txx, tnn, tnx, txn, dtr, wsdi, wsdin, csdi, csdin, tx50p, tx95t, tx10p, tx90p, tn10p, tn90p, tm5a, tm5b, tm10a, tm10b, su30, su35, ntxntn, ntxbntnb, hw.
+Indices tested: fd, fd2, fdm2, fdm20, id, su, tr, gsl, txx, tnn, tnx, txn, dtr, wsdi, wsdin, csdi, csdin, tx50p, tx95t, tx10p, tx90p, tn10p, tn90p, tm5a, tm5b, tm10a, tm10b, su30, su35, hdheat, cddcold, gddgrow ntxntn, ntxbntnb, hw.
 
 Input data:
 AWAP tmax and tmin 1950-2000 at 0.5deg resolution. Values greater than 100degC were added to tmax and values less than -100degC were added to tmin. The regions with insane data do not perfectly align. There are no values of tmax <-100 and no values of tmin >100. See python script:
