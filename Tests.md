@@ -44,5 +44,6 @@ Issues:
 [Issue #5](https://github.com/heroldn/climpact2/issues/5)
 No error message were returned for most indices despite values <-100degC and >100degC. Calculation continued without any missing values.
 
+[Issue #6](https://github.com/heroldn/climpact2/issues/6)
 hdheat, cddcold, gddgrow returned errors.
 
