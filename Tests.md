@@ -47,3 +47,38 @@ No error message were returned for most indices despite values <-100degC and >10
 [Issue #6](https://github.com/heroldn/climpact2/issues/6)
 hdheat, cddcold, gddgrow returned errors.
 
+## Test #7
+Name: Correct_units
+
+Current status: Fail
+
+Description: Tests units are appropriate for the variables specified, possibly do conversions if are of incorrect but common type
+
+Type: SyC
+
+Indices tested: all
+
+Output:
+
+/srv/ccrc/data01/shared/climpact2/test7/
+
+```bash
+#!/bin/bash
+# Get units data from netcdf files.
+for FILE in `ls *.nc`
+do
+    ncdump -h $FILE | grep units >> data.txt
+done
+declare -a index=("fd" "fd2" "fdm2" "fdm20" "id" "su" "tr" "gsl" "txx" "tnn" "tnx" "txn" "dtr" "wsdi" "wsdin" "csdi" "csdin" "tx50p" "tx95t" "tx10p" "tx90p" "tn10p" "tn90p" "tm5a" "tm5b" "tm10a" "tm10b" "su30" "su35" "hddheat" "cddcold" "gddgrow" "ntxntn" "ntxbntnb" "hw" "r20mm" "cdd" "cwd" "r10mm" "r20mm" "rx1day" "rx5day" "prcptot" "sdii" "r95ptot" "r99ptot" "rxnday" "rnnmm" "HWM" "HWA" "HWN" "HWD" "HWF")
+for i in "${index[@]}"
+do
+    more data.txt | grep $i:units >> units.txt
+done
+rm data.txt
+diff compare_units.txt units.txt
+rm units.txt
+```
+
+Isues:
+[Issue #8](https://github.com/heroldn/climpact2/issues/8)
+Incorrect units
