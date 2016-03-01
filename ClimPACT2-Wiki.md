@@ -1,6 +1,6 @@
 ### Table of Contents
 
-### February 2016
+#### February 2016
 
 Acknowledgements
 
